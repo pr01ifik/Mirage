@@ -30,5 +30,7 @@ codesign --force --sign "$IDENT" --entitlements ext/ext.entitlements --options r
 codesign --force --sign "$IDENT" --entitlements app/app.entitlements --options runtime $APP
 # Installeur .pkg : installe Mirage.app dans /Applications
 rm -rf $OUT/pkgroot; mkdir -p $OUT/pkgroot/Applications; cp -R $APP $OUT/pkgroot/Applications/
-pkgbuild --root $OUT/pkgroot --identifier com.pr01ifik.mirage.pkg --version 1.0 --install-location / $OUT/Mirage.pkg >/dev/null
+pkgbuild --root $OUT/pkgroot --identifier com.pr01ifik.mirage.pkg --version 1.0 --install-location / $OUT/component.pkg >/dev/null
+# Wrap it in a distribution package so the installer window shows the app logo
+productbuild --distribution pkg/distribution.xml --resources pkg --package-path $OUT $OUT/Mirage.pkg >/dev/null
 echo "Build OK: $APP and $OUT/Mirage.pkg"

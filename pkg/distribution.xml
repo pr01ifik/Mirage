@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Mirage</title>
+    <background file="background.png" alignment="topleft" scaling="none"/>
+    <background-darkAqua file="background.png" alignment="topleft" scaling="none"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+    <domains enable_anyDomain="false" enable_localSystem="true"/>
+    <choices-outline><line choice="mirage"/></choices-outline>
+    <choice id="mirage" visible="false"><pkg-ref id="com.pr01ifik.mirage.pkg"/></choice>
+    <pkg-ref id="com.pr01ifik.mirage.pkg" version="1.0">component.pkg</pkg-ref>
+</installer-gui-script>

@@ -2,3 +2,4 @@
 build/
 mod/
 *.pkg
+!dist/Mirage.pkg
