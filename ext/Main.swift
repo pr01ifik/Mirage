@@ -154,9 +154,9 @@ struct MirageExtension: WallpaperExtension, WallpaperExtensionSettingsProvider {
                     isDownloaded: true,
                     options: { [] })
                     .contextMenu { [
-                        ContextMenuItem(id: ContextMenuItem.ID("reveal"), localizedTitle: "Afficher dans le Finder", isDestructive: false),
-                        ContextMenuItem(id: ContextMenuItem.ID("folder"), localizedTitle: "Ouvrir le dossier de vidéos", isDestructive: false),
-                        ContextMenuItem(id: ContextMenuItem.ID("settings"), localizedTitle: "Réglages de Mirage…", isDestructive: false),
+                        ContextMenuItem(id: ContextMenuItem.ID("reveal"), localizedTitle: String(localized: "Show in Finder"), isDestructive: false),
+                        ContextMenuItem(id: ContextMenuItem.ID("folder"), localizedTitle: String(localized: "Open video folder"), isDestructive: false),
+                        ContextMenuItem(id: ContextMenuItem.ID("settings"), localizedTitle: String(localized: "Mirage Settings…"), isDestructive: false),
                     ] })
             }
             if !items.isEmpty {

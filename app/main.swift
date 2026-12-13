@@ -33,17 +33,17 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent("Dossier de vidéos") {
+                LabeledContent("Video folder") {
                     HStack {
                         Text(folder.abbreviatingHome)
                             .foregroundStyle(.secondary)
                             .lineLimit(1).truncationMode(.middle)
-                        Button("Choisir…") { choose() }
+                        Button("Choose…") { choose() }
                     }
                 }
             }
             Section {
-                LabeledContent("Vitesse") {
+                LabeledContent("Speed") {
                     HStack {
                         Slider(value: $speed, in: 0.25...2, step: 0.25)
                             .frame(width: 160)
@@ -51,15 +51,15 @@ struct SettingsView: View {
                             .frame(width: 40, alignment: .trailing)
                     }
                 }
-                Picker("Affichage", selection: $fill) {
-                    Text("Remplir l'écran").tag(true)
-                    Text("Ajuster").tag(false)
+                Picker("Display", selection: $fill) {
+                    Text("Fill screen").tag(true)
+                    Text("Fit").tag(false)
                 }
             }
             .onChange(of: speed) { saveConfig(["speed": speed]) }
             .onChange(of: fill) { saveConfig(["fill": fill]) }
             Section {
-                Button("Ouvrir Fond d'écran…") {
+                Button("Open Wallpaper Settings…") {
                     NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension")!)
                 }
             }

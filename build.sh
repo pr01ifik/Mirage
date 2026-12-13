@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Compile Mirage (app + extension), assemble les bundles, signe et installe dans /Applications.
+# Builds Mirage (app + extension), assembles the bundles, signs them and creates the installer package.
 set -e
 cd "$(dirname "$0")"
 SDK=$(xcrun --sdk macosx --show-sdk-path)
@@ -18,13 +18,15 @@ swiftc -parse-as-library -Onone -sdk $SDK -target arm64-apple-macos26.0 -I mod -
 swiftc -parse-as-library -O -sdk $SDK -target arm64-apple-macos26.0 -o $APP/Contents/MacOS/Mirage app/main.swift
 
 cp ext/Info.plist $EXT/Contents/Info.plist
+mkdir -p $EXT/Contents/Resources; cp -R ext/*.lproj $EXT/Contents/Resources/
 mkdir -p $APP/Contents/Resources
 # Icône clair/sombre (Icon Composer) → Assets.car + AppIcon.icns de secours
-xcrun actool app/AppIcon.icon --compile $APP/Contents/Resources --output-format human-readable-text --notices --warnings --errors --output-partial-info-plist $OUT/icon.plist --app-icon AppIcon --include-all-app-icons --development-region fr --target-device mac --minimum-deployment-target 26.0 --platform macosx >/dev/null
+xcrun actool app/AppIcon.icon --compile $APP/Contents/Resources --output-format human-readable-text --notices --warnings --errors --output-partial-info-plist $OUT/icon.plist --app-icon AppIcon --include-all-app-icons --development-region en --target-device mac --minimum-deployment-target 26.0 --platform macosx >/dev/null
 cp app/Info.plist $APP/Contents/Info.plist
+cp -R app/*.lproj $APP/Contents/Resources/
 codesign --force --sign "$IDENT" --entitlements ext/ext.entitlements --options runtime $EXT
 codesign --force --sign "$IDENT" --entitlements app/app.entitlements --options runtime $APP
 # Installeur .pkg : installe Mirage.app dans /Applications
 rm -rf $OUT/pkgroot; mkdir -p $OUT/pkgroot/Applications; cp -R $APP $OUT/pkgroot/Applications/
 pkgbuild --root $OUT/pkgroot --identifier com.pr01ifik.mirage.pkg --version 1.0 --install-location / $OUT/Mirage.pkg >/dev/null
-echo "Build OK: $APP et $OUT/Mirage.pkg"
+echo "Build OK: $APP and $OUT/Mirage.pkg"
