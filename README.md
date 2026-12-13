@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/macOS-26%2B-blue" alt="macOS 26+">
   <img src="https://img.shields.io/badge/Apple%20silicon-arm64-lightgrey" alt="Apple silicon">
   <img src="https://img.shields.io/badge/Swift-SwiftUI-orange" alt="Swift">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
 <p align="center"><img src="docs/screenshot.png" width="460" alt="Mirage settings window"></p>
@@ -70,3 +71,7 @@ sudo rm -rf /Applications/Mirage.app /Users/Shared/Mirage
 ## Disclaimer
 
 Mirage relies on Apple's private `WallpaperExtensionKit` framework, which is undocumented and may change or break with any macOS update. It is not affiliated with Apple.
+
+## License
+
+[MIT](LICENSE)
