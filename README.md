@@ -25,13 +25,13 @@ Mirage lets you use your own videos as animated wallpapers on macOS 26 (Tahoe). 
 Grab the ready-to-use installer: [`dist/Mirage.pkg`](dist/Mirage.pkg) (ad-hoc signed, shows the Mirage logo). Or from a terminal:
 
 ```bash
-curl -L https://github.com/pr01lifik/Mirage/raw/main/dist/Mirage.pkg -o /tmp/Mirage.pkg && sudo installer -pkg /tmp/Mirage.pkg -target /
+curl -L https://github.com/pr01ifik/Mirage/raw/main/dist/Mirage.pkg -o /tmp/Mirage.pkg && sudo installer -pkg /tmp/Mirage.pkg -target /
 ```
 
 ## Quick install (from source)
 
 ```bash
-git clone https://github.com/pr01lifik/Mirage.git && cd Mirage && MIRAGE_SIGN_IDENTITY=- ./build.sh && sudo installer -pkg build/Mirage.pkg -target /
+git clone https://github.com/pr01ifik/Mirage.git && cd Mirage && MIRAGE_SIGN_IDENTITY=- ./build.sh && sudo installer -pkg build/Mirage.pkg -target /
 ```
 
 This builds Mirage from source with an ad-hoc signature and installs it in `/Applications`. If macOS refuses to load the extension, build with a real signing identity (see below).
