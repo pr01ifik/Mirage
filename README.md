@@ -2,51 +2,59 @@
 
 <h1 align="center">Mirage</h1>
 
-Mirage lets you use your own videos as animated wallpapers on macOS 26 (Tahoe). It ships as a small settings app plus a native wallpaper extension, so your videos show up directly in **System Settings › Wallpaper**.
+<p align="center">Use your own videos as animated wallpapers on macOS.</p>
+
+<p align="center">
+  <a href="https://github.com/pr01ifik/Mirage/releases/latest"><img src="https://img.shields.io/github/v/release/pr01ifik/Mirage?label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-26%2B-blue" alt="macOS 26+">
+  <img src="https://img.shields.io/badge/Apple%20silicon-arm64-lightgrey" alt="Apple silicon">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-orange" alt="Swift">
+</p>
+
+<p align="center"><img src="docs/screenshot.png" width="460" alt="Mirage settings window"></p>
+
+Mirage is a small settings app plus a native wallpaper extension. Your videos show up directly in **System Settings › Wallpaper**, next to Apple's own wallpapers.
 
 ## Features
 
-- Appears in System Settings › Wallpaper, with thumbnails generated from your videos
-- Supports `.mov`, `.mp4` and `.m4v` files
-- Choose any folder as your video library (default: `/Users/Shared/Mirage/Videos`)
-- Adjustable playback speed (0.25× – 2×)
-- Display mode: fill the screen or fit the video
+- Your videos appear in System Settings › Wallpaper, with generated thumbnails
+- Supports `.mov`, `.mp4` and `.m4v`
+- Pick any folder as your video library (default: `/Users/Shared/Mirage/Videos`)
+- Adjustable playback speed, from 0.25× to 2×
+- Fill the screen or fit the video
 - Right-click a wallpaper to show it in Finder, open the video folder or open Mirage's settings
-- Localized in English, Spanish and French
+- Fully sandboxed, no network access
+- Available in English, Spanish and French
 
-## Requirements
+## Install
 
-- macOS 26.0 or later, Apple silicon
-- Xcode command line tools (`swiftc`, `actool`, `pkgbuild`)
-- An Apple Development signing certificate
-
-## Download
-
-Grab the ready-to-use installer: [`dist/Mirage.pkg`](dist/Mirage.pkg) (ad-hoc signed, shows the Mirage logo). Or from a terminal:
+**1. Download the installer** from the [latest release](https://github.com/pr01ifik/Mirage/releases/latest) and open it, or run in a terminal:
 
 ```bash
-curl -L https://github.com/pr01ifik/Mirage/raw/main/dist/Mirage.pkg -o /tmp/Mirage.pkg && sudo installer -pkg /tmp/Mirage.pkg -target /
+curl -L https://github.com/pr01ifik/Mirage/releases/latest/download/Mirage.pkg -o /tmp/Mirage.pkg && sudo installer -pkg /tmp/Mirage.pkg -target /
 ```
 
-## Quick install (from source)
+**2. Add videos** to your video folder (open Mirage to see or change it).
+
+**3. Choose your wallpaper** in System Settings › Wallpaper.
+
+> The installer is ad-hoc signed (no Apple Developer ID). If macOS blocks it after a double-click, install it from the terminal with the command above, or right-click the file and choose Open.
+
+### Build from source
+
+Requires macOS 26, Apple silicon and the Xcode command line tools.
 
 ```bash
 git clone https://github.com/pr01ifik/Mirage.git && cd Mirage && MIRAGE_SIGN_IDENTITY=- ./build.sh && sudo installer -pkg build/Mirage.pkg -target /
 ```
 
-This builds Mirage from source with an ad-hoc signature and installs it in `/Applications`. If macOS refuses to load the extension, build with a real signing identity (see below).
+`MIRAGE_SIGN_IDENTITY=-` signs ad-hoc. To sign with your own certificate instead, list your identities with `security find-identity -v -p codesigning` and set `MIRAGE_SIGN_IDENTITY="Apple Development: Your Name (TEAMID)"`.
 
-## Building
-
-1. Find your signing identity with `security find-identity -v -p codesigning`.
-2. Export it and run the build:
+## Uninstall
 
 ```bash
-export MIRAGE_SIGN_IDENTITY="Apple Development: Your Name (TEAMID)"
-./build.sh
+sudo rm -rf /Applications/Mirage.app /Users/Shared/Mirage
 ```
-
-This produces `build/Mirage.app` and an installer, `build/Mirage.pkg`. Install the app in `/Applications` (the extension looks for it there), then open System Settings › Wallpaper and pick one of your videos.
 
 ## Project layout
 
@@ -56,8 +64,9 @@ This produces `build/Mirage.app` and an installer, `build/Mirage.pkg`. Install t
 | `ext/` | Wallpaper extension that lists the videos and plays them |
 | `ext/iface/` | Hand-written Swift interfaces for Apple's private wallpaper frameworks |
 | `*/*.lproj` | Localized strings (English, Spanish, French) |
+| `pkg/` | Installer layout (logo, distribution file) |
 | `build.sh` | Builds, signs and packages everything |
 
-## Note
+## Disclaimer
 
-Mirage relies on Apple's private `WallpaperExtensionKit` framework, which is undocumented and may change with any macOS update.
+Mirage relies on Apple's private `WallpaperExtensionKit` framework, which is undocumented and may change or break with any macOS update. It is not affiliated with Apple.
