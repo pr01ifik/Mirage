@@ -1,4 +1,6 @@
-# Mirage
+<p align="center"><img src="docs/icon.png" width="128" alt="Mirage icon"></p>
+
+<h1 align="center">Mirage</h1>
 
 Mirage lets you use your own videos as animated wallpapers on macOS 26 (Tahoe). It ships as a small settings app plus a native wallpaper extension, so your videos show up directly in **System Settings › Wallpaper**.
 
