@@ -20,10 +20,11 @@ Mirage lets you use your own videos as animated wallpapers on macOS 26 (Tahoe). 
 
 ## Building
 
-1. Open `build.sh` and set `IDENT` to your own signing identity (`security find-identity -v -p codesigning`).
-2. Run:
+1. Find your signing identity with `security find-identity -v -p codesigning`.
+2. Export it and run the build:
 
 ```bash
+export MIRAGE_SIGN_IDENTITY="Apple Development: Your Name (TEAMID)"
 ./build.sh
 ```
 

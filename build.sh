@@ -3,7 +3,9 @@
 set -e
 cd "$(dirname "$0")"
 SDK=$(xcrun --sdk macosx --show-sdk-path)
-IDENT="Apple Development: Your Name (TEAMID)"
+# Signing identity: export MIRAGE_SIGN_IDENTITY="Apple Development: Your Name (TEAMID)"
+# (list yours with: security find-identity -v -p codesigning)
+IDENT="${MIRAGE_SIGN_IDENTITY:?Set MIRAGE_SIGN_IDENTITY to your code signing identity}"
 OUT=build; APP=$OUT/Mirage.app; EXT=$APP/Contents/Extensions/MirageWallpaper.appex
 rm -rf $OUT; mkdir -p $APP/Contents/MacOS $EXT/Contents/MacOS mod
 
