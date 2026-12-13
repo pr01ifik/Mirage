@@ -1,0 +1,36 @@
+{
+  "fill": "automatic",
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "sun.png",
+          "name": "sun",
+          "opacity-specializations": [
+            {
+              "appearance": "dark",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "image-name": "moon.png",
+          "name": "moon"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

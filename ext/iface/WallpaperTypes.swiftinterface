@@ -1,0 +1,71 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4
+// swift-module-flags: -target arm64-apple-macos26.0 -enable-library-evolution -swift-version 5 -module-name WallpaperTypes
+import Swift
+import Foundation
+
+public protocol WallpaperOption {}
+
+public enum WallpaperThumbnail : Swift.Equatable, Swift.Codable {
+  case image(Foundation.URL)
+  public static func == (a: WallpaperTypes.WallpaperThumbnail, b: WallpaperTypes.WallpaperThumbnail) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct WallpaperChoiceProviderID : Swift.RawRepresentable, Swift.Hashable {
+  public var rawValue: Swift.String { get }
+  public init(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+}
+public struct WallpaperChoiceDescriptor : Swift.Hashable {
+  public init(provider: WallpaperTypes.WallpaperChoiceProviderID, files: [Foundation.URL], configuration: Foundation.Data)
+  public func hash(into hasher: inout Swift.Hasher)
+  public static func == (a: WallpaperTypes.WallpaperChoiceDescriptor, b: WallpaperTypes.WallpaperChoiceDescriptor) -> Swift.Bool
+  public var hashValue: Swift.Int { get }
+}
+public struct ContextMenuItem {
+  public struct ID : Swift.ExpressibleByStringLiteral, Swift.Hashable, Swift.CustomStringConvertible {
+    public init(_ rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public var description: Swift.String { get }
+    public typealias StringLiteralType = Swift.String
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+  public init(id: WallpaperTypes.ContextMenuItem.ID, localizedTitle: Swift.String, isDestructive: Swift.Bool)
+}
+public struct WallpaperSettingsItem {
+  public struct ID : Swift.ExpressibleByStringLiteral, Swift.Hashable, Swift.CustomStringConvertible {
+    public var description: Swift.String { get }
+    public init(_ rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public typealias StringLiteralType = Swift.String
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+  public init(id: WallpaperTypes.WallpaperSettingsItem.ID, localizedName: Swift.String, thumbnail: WallpaperTypes.WallpaperThumbnail, descriptor: WallpaperTypes.WallpaperChoiceDescriptor, isDownloaded: Swift.Bool, options: () -> [any WallpaperTypes.WallpaperOption])
+}
+extension WallpaperTypes.WallpaperSettingsItem {
+  public func contextMenu(_ items: () -> [WallpaperTypes.ContextMenuItem]) -> WallpaperTypes.WallpaperSettingsItem
+}
+public struct WallpaperSettingsGroup {
+  public struct ID : Swift.ExpressibleByStringLiteral, Swift.Hashable {
+    public init(_ rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public typealias StringLiteralType = Swift.String
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+  public init(id: WallpaperTypes.WallpaperSettingsGroup.ID, localizedName: Swift.String, systemImageName: Swift.String?, items: [WallpaperTypes.WallpaperSettingsItem])
+}
+public struct WallpaperSettingsViewModel {
+  @frozen public enum ContentType : Swift.Int, Swift.Hashable, Swift.Sendable {
+    case desktop
+    case screenSaver
+  }
+  public enum RefreshPolicy : Swift.Equatable {
+    case `default`
+    case discretionary
+  }
+  public init(groups: [WallpaperTypes.WallpaperSettingsGroup], refreshPolicy: WallpaperTypes.WallpaperSettingsViewModel.RefreshPolicy)
+}
